@@ -11,7 +11,7 @@
 //
 // Run it with:
 //
-//	PORTAL_OS_AUTH_URL=http://172.16.63.131/identity go run .
+//	PORTAL_OS_AUTH_URL=http://10.0.0.5/identity go run .
 package main
 
 import (

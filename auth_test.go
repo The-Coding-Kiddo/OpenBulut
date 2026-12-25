@@ -15,7 +15,7 @@ import (
 // Note that they need a live OpenStack, because Register creates a real
 // Keystone project. Run them with:
 //
-//	PORTAL_OS_AUTH_URL=http://172.16.63.131/identity go test ./...
+//	PORTAL_OS_AUTH_URL=http://10.0.0.5/identity go test ./...
 //
 // Skip them when OpenStack is not available rather than failing, so that
 // `go test` stays useful offline.

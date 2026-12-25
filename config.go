@@ -15,7 +15,7 @@ type Config struct {
 	// Listen is the address the HTTP server binds to, e.g. ":8080".
 	Listen string
 
-	// AuthURL is the Keystone v3 endpoint, e.g. "http://172.16.63.131/identity".
+	// AuthURL is the Keystone v3 endpoint, e.g. "http://10.0.0.5/identity".
 	AuthURL string
 
 	// Admin credentials. The portal uses these to create projects, users and
@@ -52,7 +52,7 @@ type Config struct {
 func LoadConfig() (*Config, error) {
 	c := &Config{
 		Listen:        env("PORTAL_LISTEN", ":8080"),
-		AuthURL:       env("PORTAL_OS_AUTH_URL", "http://172.16.63.131/identity"),
+		AuthURL:       env("PORTAL_OS_AUTH_URL", ""),
 		AdminUser:     env("PORTAL_OS_USERNAME", "admin"),
 		AdminPassword: env("PORTAL_OS_PASSWORD", "secret"),
 		AdminProject:  env("PORTAL_OS_PROJECT_NAME", "admin"),
