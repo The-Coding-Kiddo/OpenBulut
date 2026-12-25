@@ -1,0 +1,27 @@
+# Build output
+/portal
+*.exe
+
+# Local state: accounts, sessions, and the SQLite write-ahead log.
+# Never commit these — they hold password hashes and live session IDs.
+portal.db
+portal.db-shm
+portal.db-wal
+*.db
+*.db-shm
+*.db-wal
+
+# Environment files. OpenStack credentials are read from the environment and
+# must stay out of the repository.
+.env
+.envrc
+*.local
+
+# Working notes, the written report and its exports. Not part of the software.
+/docs/
+
+# Editor and OS noise
+.vscode/
+.idea/
+*.swp
+.DS_Store
