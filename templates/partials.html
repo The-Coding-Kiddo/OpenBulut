@@ -1,0 +1,61 @@
+{{define "head"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}} — OpenBulut</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+{{end}}
+
+{{/* The mark is inlined rather than linked so it can take the colour of the
+     surface it sits on: lifted blue on the dark bar, full blue on white. */}}
+{{define "logo-on-dark"}}<svg aria-hidden="true" width="37" height="26" viewBox="0 0 34 24" fill="none"><path d="M12.5 20H9a6.5 6.5 0 0 1-.6-13A8.6 8.6 0 0 1 24.8 8.2 6 6 0 0 1 25 20h-3.5" stroke="#7C9FFF" stroke-width="2.8" stroke-linecap="round"/><circle cx="17" cy="20" r="2.4" fill="#F1F5F7"/></svg>{{end}}
+
+{{define "logo-on-light"}}<svg aria-hidden="true" width="37" height="26" viewBox="0 0 34 24" fill="none"><path d="M12.5 20H9a6.5 6.5 0 0 1-.6-13A8.6 8.6 0 0 1 24.8 8.2 6 6 0 0 1 25 20h-3.5" stroke="#1B4DDB" stroke-width="2.8" stroke-linecap="round"/><circle cx="17" cy="20" r="2.4" fill="#15202A"/></svg>{{end}}
+
+{{define "icon-bad"}}<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="9"/><path d="M11 6v6M11 15.6v.1"/></svg>{{end}}
+
+{{define "icon-good"}}<svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5l5 5L18 6"/></svg>{{end}}
+
+{{define "shell-open"}}
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/dashboard">{{template "logo-on-dark"}}OpenBulut</a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="/dashboard" class="{{if eq .Nav "env"}}active{{end}}">Environments</a>
+      <a href="/new" class="{{if eq .Nav "new"}}active{{end}}">New environment</a>
+      {{if .User.IsAdmin}}<a href="/admin" class="{{if eq .Nav "admin"}}active{{end}}">Customers</a>{{end}}
+    </nav>
+
+    <div class="whoami">
+      <div class="who">
+        <span>{{.User.Email}}</span>
+        <span class="tenant">project {{.User.OSProjectID}}</span>
+      </div>
+      <form method="post" action="/logout">
+        <button class="btn-ghost" type="submit">Sign out</button>
+      </form>
+    </div>
+  </div>
+</header>
+<main class="{{if .Narrow}}wrap-narrow{{else}}wrap{{end}}">
+{{end}}
+
+{{define "shell-close"}}
+</main>
+</body>
+</html>
+{{end}}
+
+{{define "foot"}}
+</body>
+</html>
+{{end}}

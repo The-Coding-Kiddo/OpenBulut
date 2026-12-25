@@ -1,0 +1,72 @@
+{{template "head" (dict "Title" "Customers")}}
+{{template "shell-open" (dict "User" .User "Nav" "admin")}}
+
+<h1>Customers</h1>
+<p class="lede" style="margin-bottom:28px">These limits are written to OpenStack and read back from it on every load,
+so they show what is really in force. A customer who reaches one is refused by the
+platform, not by this portal.</p>
+
+{{if .Updated}}<div class="alert good" role="status">{{template "icon-good"}}<span>Limits updated for {{.Updated}}.</span></div>{{end}}
+
+<div class="table-wrap">
+  <table class="t">
+    <thead>
+      <tr>
+        <th scope="col" style="width:25%">Customer</th>
+        <th scope="col" style="width:22%">OpenStack project</th>
+        <th scope="col" style="width:13%">Instances</th>
+        <th scope="col" style="width:13%">vCPUs</th>
+        <th scope="col" style="width:15%">Memory (MB)</th>
+        <th scope="col" style="width:12%"><span class="visually-hidden"></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      {{range .Customers}}
+      <tr>
+        <th scope="row" style="font-weight:600">
+          <div class="cell-head" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px">
+            <span style="overflow-wrap:anywhere">{{.User.Email}}</span>
+            {{if .User.IsAdmin}}<span class="tag-admin">admin</span>{{end}}
+          </div>
+        </th>
+        <td>
+          <div class="cell-head mono" style="font-size:13px;color:var(--muted);overflow-wrap:anywhere">{{.User.OSProjectID}}</div>
+        </td>
+
+        {{/* The form sits outside the cells and the inputs join it by id, so
+             one row posts as one form without nesting a form in a table. */}}
+        <form method="post" action="/admin/customers/{{.User.ID}}/quota" id="q{{.User.ID}}"></form>
+
+        <td>
+          <div class="cell-stack">
+            <input form="q{{.User.ID}}" type="number" name="instances" min="0" value="{{.Quota.Instances}}" aria-label="Instance limit for {{.User.Email}}">
+            <div class="bar {{barClass .Usage.Instances .Quota.Instances}}"><i style="width:{{pct .Usage.Instances .Quota.Instances}}%"></i></div>
+            <span class="usage">{{.Usage.Instances}} in use</span>
+          </div>
+        </td>
+        <td>
+          <div class="cell-stack">
+            <input form="q{{.User.ID}}" type="number" name="cores" min="0" value="{{.Quota.Cores}}" aria-label="vCPU limit for {{.User.Email}}">
+            <div class="bar {{barClass .Usage.Cores .Quota.Cores}}"><i style="width:{{pct .Usage.Cores .Quota.Cores}}%"></i></div>
+            <span class="usage">{{.Usage.Cores}} in use</span>
+          </div>
+        </td>
+        <td>
+          <div class="cell-stack">
+            <input form="q{{.User.ID}}" type="number" name="ram" min="0" step="512" value="{{.Quota.RAMMB}}" aria-label="Memory limit for {{.User.Email}}">
+            <div class="bar {{barClass .Usage.RAMMB .Quota.RAMMB}}"><i style="width:{{pct .Usage.RAMMB .Quota.RAMMB}}%"></i></div>
+            <span class="usage">{{.Usage.RAMMB}} in use</span>
+          </div>
+        </td>
+
+        <td>
+          <button form="q{{.User.ID}}" class="btn" type="submit" style="min-height:44px">Apply</button>
+          {{if .Error}}<p class="hint" style="color:var(--danger);margin-top:8px">{{.Error}}</p>{{end}}
+        </td>
+      </tr>
+      {{end}}
+    </tbody>
+  </table>
+</div>
+
+{{template "shell-close"}}

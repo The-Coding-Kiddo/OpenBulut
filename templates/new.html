@@ -1,0 +1,49 @@
+{{template "head" (dict "Title" "New environment")}}
+{{template "shell-open" (dict "User" .User "Nav" "new" "Narrow" true)}}
+
+<div class="page-head">
+  <div>
+    <h1>New environment</h1>
+    <p class="lede">Name it, size it, and say what should be reachable. Everything underneath is built for you.</p>
+  </div>
+</div>
+
+{{if .Error}}<div class="alert bad" role="alert">{{template "icon-bad"}}<span>{{.Error}}</span></div>{{end}}
+
+<form class="card card-pad form" method="post" action="/new" style="max-width:620px">
+  <div class="field field-lead">
+    <label for="name">Name</label>
+    <input id="name" name="name" type="text" placeholder="api-prod" required autofocus>
+    <p class="hint">Used for the server and every resource built around it.</p>
+  </div>
+
+  <div class="field">
+    <label for="flavor">Size</label>
+    <select id="flavor" name="flavor">
+      <option value="m1.tiny">m1.tiny — 1 vCPU, 512 MB</option>
+      <option value="m1.small">m1.small — 1 vCPU, 2 GB</option>
+      <option value="m1.medium">m1.medium — 2 vCPU, 4 GB</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="cidr">Private network</label>
+    <input id="cidr" name="cidr" type="text" class="mono" value="10.10.0.0/24">
+  </div>
+
+  <div class="field">
+    <label for="image">Image</label>
+    <input id="image" name="image" type="text" class="mono" value="{{.DefaultImage}}">
+  </div>
+
+  <fieldset>
+    <legend>Open to the internet</legend>
+    <label class="check"><input type="checkbox" name="ssh" checked> SSH · port 22</label>
+    <label class="check"><input type="checkbox" name="http"> HTTP · port 80</label>
+    <p class="hint" style="margin-top:8px">Ping is always allowed. Everything else stays closed.</p>
+  </fieldset>
+
+  <button class="btn btn-lg" type="submit">Build it</button>
+</form>
+
+{{template "shell-close"}}

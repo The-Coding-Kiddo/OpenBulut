@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- The tab icon is read at 16px, where the lockup's dot merges into the
+       cloud and a dark tile disappears against a dark tab bar. So the mark
+       reduces to its two surviving parts: the blue, and the cloud. -->
+  <rect width="32" height="32" rx="7" fill="#1B4DDB"/>
+  <g transform="translate(1.4 6) scale(0.93)">
+    <path d="M12.5 20H9a6.5 6.5 0 0 1-.6-13A8.6 8.6 0 0 1 24.8 8.2 6 6 0 0 1 25 20h-3.5"
+          stroke="#FFFFFF" stroke-width="4.2" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

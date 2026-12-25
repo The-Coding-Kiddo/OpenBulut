@@ -1,0 +1,96 @@
+{{template "head" (dict "Title" "Provisioning")}}
+{{template "shell-open" (dict "User" .User "Nav" "none" "Narrow" true)}}
+
+<div class="page-head">
+  <div>
+    <h1>Provisioning</h1>
+    <p style="margin:8px 0 0;font-size:20px;font-weight:600">{{.Build.Order.Name}}</p>
+  </div>
+  <p class="chip-note" id="carryon">You can leave this page; the build carries on.</p>
+</div>
+
+{{/* Each row is a socket on the panel; a cable is drawn down to it as the
+     step lands. The whole history is re-sent over SSE on connect, so this
+     server-rendered list only has to survive the first few milliseconds. */}}
+<div class="trace-panel">
+  <ol class="trace" id="trace" aria-live="polite">
+    {{range .Steps}}
+    <li class="{{.Status}}">
+      <span class="socket"></span>
+      <div class="body">
+        <span class="step-name">{{.Name}}</span>
+        {{if .Detail}}<span class="step-detail">{{.Detail}}</span>{{end}}
+        {{if .Err}}<p class="step-err">{{.Err}}</p>{{end}}
+      </div>
+      <span class="step-time">{{.Elapsed}}</span>
+      <span class="step-state">{{if eq .Status "done"}}done{{else if eq .Status "failed"}}failed{{end}}</span>
+    </li>
+    {{end}}
+  </ol>
+  <div class="trace-foot" id="done" hidden>
+    <span>{{.Build.Order.Name}} is built and reachable.</span>
+    <a class="btn btn-on-dark" href="/dashboard">All environments</a>
+  </div>
+</div>
+
+<p style="margin-top:20px"><a href="/dashboard">All environments</a></p>
+
+<script>
+// The server streams one event per provisioning step over Server-Sent Events.
+(function () {
+  const trace = document.getElementById("trace");
+  const source = new EventSource(window.location.pathname + "/stream");
+
+  // The stream replays the whole history before sending live updates, so the
+  // server-rendered rows are cleared on the first event to avoid duplicates.
+  let replaced = false;
+
+  const label = { done: "done", failed: "failed", running: "" };
+
+  source.addEventListener("step", function (e) {
+    if (!replaced) { trace.innerHTML = ""; replaced = true; }
+
+    const step = JSON.parse(e.data);
+    const id = "step-" + step.name.replace(/\W+/g, "-").toLowerCase();
+
+    let li = document.getElementById(id);
+    if (!li) {
+      li = document.createElement("li");
+      li.id = id;
+      li.innerHTML =
+        '<span class="socket"></span>' +
+        '<div class="body">' +
+          '<span class="step-name"></span>' +
+          '<span class="step-detail"></span>' +
+          '<p class="step-err" hidden></p>' +
+        '</div>' +
+        '<span class="step-time"></span>' +
+        '<span class="step-state"></span>';
+      trace.appendChild(li);
+    }
+
+    li.className = step.status;
+
+    // textContent, never innerHTML: an OpenStack error message is untrusted.
+    li.querySelector(".step-name").textContent = step.name;
+    li.querySelector(".step-detail").textContent = step.detail || "";
+    li.querySelector(".step-time").textContent = step.elapsed || "";
+    li.querySelector(".step-state").textContent = label[step.status] || "";
+
+    const err = li.querySelector(".step-err");
+    err.textContent = step.err || "";
+    err.hidden = !step.err;
+  });
+
+  // When the stream ends the build is over: swap the "carry on" note for the
+  // finished state rather than leaving a stale reassurance on screen.
+  source.addEventListener("end", function () {
+    source.close();
+    const failed = trace.querySelector("li.failed");
+    document.getElementById("carryon").hidden = true;
+    if (!failed) { document.getElementById("done").hidden = false; }
+  });
+})();
+</script>
+
+{{template "shell-close"}}

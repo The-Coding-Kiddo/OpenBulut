@@ -1,0 +1,26 @@
+{{template "head" (dict "Title" "Create account")}}
+<div class="auth-wrap">
+  <a class="brand brand-dark" href="/">{{template "logo-on-light"}}OpenBulut</a>
+
+  <div class="auth">
+    <h1>Create account</h1>
+    <p class="lede" style="margin-top:0">You get your own isolated project, with its own limits.</p>
+    {{if .Error}}<div class="alert bad" role="alert">{{template "icon-bad"}}<span>{{.Error}}</span></div>{{end}}
+
+    <form class="card card-pad form" method="post" action="/signup">
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="{{.Email}}" required autofocus>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required minlength="8">
+        <p class="hint">At least 8 characters.</p>
+      </div>
+      <button class="btn btn-lg" type="submit">Create account</button>
+    </form>
+
+    <p class="auth-alt">Already registered? <a href="/login">Sign in</a></p>
+  </div>
+</div>
+{{template "foot"}}

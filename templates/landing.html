@@ -1,0 +1,194 @@
+{{template "head" (dict "Title" "Complete cloud environments")}}
+
+<div class="band">
+  <header class="site-head">
+    <a class="brand" href="/">{{template "logo-on-dark"}}OpenBulut</a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#platform">Platform</a>
+      <a href="#control">Isolation and limits</a>
+      <a href="#included">What's included</a>
+    </nav>
+    <div class="acts">
+      <a class="btn-dim" href="/login">Sign in</a>
+      <a class="btn" href="/signup" style="min-height:44px;padding:0 18px">Create account</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Complete cloud environments, ready in under a minute</h1>
+    <p>OpenBulut turns one order into a running server with its own private
+    network, firewall and public address. You choose the name and the size.
+    The platform does the rest.</p>
+    <div class="acts">
+      <a class="btn btn-lg" href="/signup">Create account</a>
+      <a class="btn-dim lg" href="#platform">See what it builds</a>
+    </div>
+  </section>
+
+  <div class="hero-drop"></div>
+</div>
+
+{{/* A real build, not a mock-up: these are the steps and timings OpenBulut
+     recorded provisioning web-staging, down to the address it handed back. */}}
+<div class="console-wrap">
+  <div class="console" role="img"
+       aria-label="The OpenBulut console: an order for an environment named web-staging on the left, and its nine build steps finished on the right">
+    <div class="console-order">
+      <h3>New environment</h3>
+      <div>
+        <div class="lbl">Name</div>
+        <div class="box">web-staging</div>
+      </div>
+      <div>
+        <div class="lbl">Size</div>
+        <div class="box">m1.tiny — 1 vCPU, 512 MB</div>
+      </div>
+      <div>
+        <div class="lbl">Private network</div>
+        <div class="box mono" style="font-size:14px">10.20.0.0/24</div>
+      </div>
+      <div class="ports">
+        <span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="4" fill="#1B4DDB"/><path d="M5 10.5l3.5 3.5L15 6.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          SSH · port 22
+        </span>
+        <span>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect width="20" height="20" rx="4" fill="#1B4DDB"/><path d="M5 10.5l3.5 3.5L15 6.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          HTTP · port 80
+        </span>
+      </div>
+      <div class="cta">Build it</div>
+    </div>
+
+    <div class="console-log">
+      <div class="top">
+        <h3>Provisioning web-staging</h3>
+        <span class="elapsed">28.2s</span>
+      </div>
+      <ol>
+        <li><span class="ring"></span><span class="what"><b>Connecting to your project</b></span><span class="el">100ms</span><span class="st">done</span></li>
+        <li><span class="ring"></span><span class="what"><b>Resolving image and flavor</b><span class="d">cirros-0.6.3-x86_64-disk on m1.tiny</span></span><span class="el">200ms</span><span class="st">done</span></li>
+        <li><span class="ring"></span><span class="what"><b>Creating private network</b><span class="d">web-staging-net</span></span><span class="el">700ms</span><span class="st">done</span></li>
+        <li><span class="ring"></span><span class="what"><b>Creating subnet</b><span class="d">10.20.0.0/24</span></span><span class="el">600ms</span><span class="st">done</span></li>
+        <li><span class="ring"></span><span class="what"><b>Creating router to the internet</b><span class="d">web-staging-router</span></span><span class="el">8.1s</span><span class="st">done</span></li>
+        <li><span class="ring"></span><span class="what"><b>Creating firewall rules</b><span class="d">ICMP, SSH, HTTP</span></span><span class="el">1.1s</span><span class="st">done</span></li>
+        <li><span class="ring"></span><span class="what"><b>Booting server</b></span><span class="el">1.1s</span><span class="st">done</span></li>
+        <li><span class="ring"></span><span class="what"><b>Waiting for server to become active</b></span><span class="el">15.5s</span><span class="st">done</span></li>
+        <li><span class="ring"></span><span class="what"><b>Assigning public IP</b><span class="d">172.24.4.251</span></span><span class="el">800ms</span><span class="st">done</span></li>
+      </ol>
+      <div class="console-ready">
+        <b>Ready</b>
+        <span>Your server is reachable at <span class="mono">172.24.4.251</span></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="sect" id="platform">
+  <div class="sect-head">
+    <h2>One order builds seven connected resources</h2>
+    <p>Each one waits for the one before it, so nothing comes up half
+    connected. It all runs on OpenStack, and every step is reported to you as
+    it finishes.</p>
+  </div>
+
+  <div class="bay-panel">
+    <div class="bay-inner">
+      <div class="bay-rail">
+        <svg aria-hidden="true" viewBox="0 0 700 104" preserveAspectRatio="none" fill="none">
+          <path d="M0 84C28 84 50 70 50 20M50 20C50 104 150 104 150 20M150 20C150 104 250 104 250 20M250 20C250 104 350 104 350 20M350 20C350 104 450 104 450 20M450 20C450 104 550 104 550 20M550 20C550 104 650 104 650 20M650 20C650 70 672 84 700 84"
+                stroke="#7C9FFF" stroke-width="5" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="bay-jacks">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+      <ol class="bay-labels">
+        <li><strong>network</strong>private layer-2 segment</li>
+        <li><strong>subnet</strong>addresses and DNS</li>
+        <li><strong>router</strong>gateway to the internet</li>
+        <li><strong>firewall</strong>only the ports you asked for</li>
+        <li><strong>server</strong>your instance</li>
+        <li><strong>port</strong>attached to your network</li>
+        <li><strong>public ip</strong>reachable from outside</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sect stack-80" id="control">
+  <div class="split">
+    <div class="say">
+      <h2>Isolated, and closed until you open it</h2>
+      <p>Your account is its own project, and your private networks belong to
+      you alone. Each server answers only on the ports you ordered.</p>
+    </div>
+    <ul class="show rules" aria-label="Example firewall">
+      <li><span>Ping</span><span class="open">always allowed</span></li>
+      <li><span>SSH · port 22</span><span class="open">open, you asked for it</span></li>
+      <li><span>HTTP · port 80</span><span class="shut">closed</span></li>
+      <li><span>Everything else</span><span class="shut">closed</span></li>
+    </ul>
+  </div>
+
+  <div class="split flip">
+    <div class="show meters" role="img"
+         aria-label="Example usage: 3 of 10 instances, 12 of 20 vCPUs, 24576 of 32768 MB memory">
+      <div>
+        <div class="row"><span>Instances</span><span class="of">3 of 10</span></div>
+        <div class="track"><i style="width:30%"></i></div>
+      </div>
+      <div>
+        <div class="row"><span>vCPUs</span><span class="of">12 of 20</span></div>
+        <div class="track"><i style="width:60%"></i></div>
+      </div>
+      <div>
+        <div class="row"><span>Memory (MB)</span><span class="near">24576 of 32768, near limit</span></div>
+        <div class="track"><i class="warn" style="width:75%"></i></div>
+      </div>
+    </div>
+    <div class="say">
+      <h2>Limits that are really in force</h2>
+      <p>Instances, vCPUs and memory each have a limit, read straight from
+      OpenStack. The platform enforces it, so the number is never out of
+      date.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sect" id="included">
+  <h2>Included in every environment</h2>
+  <div style="overflow-x:auto">
+    <table class="spec">
+      <thead>
+        <tr><th scope="col" style="width:24%">Part</th><th scope="col" style="width:42%">What you get</th><th scope="col" style="width:34%">What you choose</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Server</th><td>A running instance, attached to your network</td><td>Name, size and image</td></tr>
+        <tr><th scope="row">Private network</th><td>Its own segment, with addresses and DNS</td><td>Address range</td></tr>
+        <tr><th scope="row">Internet route</th><td>A router between your network and the internet</td><td>Nothing, it is automatic</td></tr>
+        <tr><th scope="row">Firewall</th><td>Everything closed except ping and your ports</td><td>SSH and HTTP</td></tr>
+        <tr><th scope="row">Public address</th><td>One address, reachable from outside</td><td>Nothing, it is automatic</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="band">
+  <section class="closer">
+    <h2>Build your first environment</h2>
+    <a class="btn btn-lg" href="/signup">Create account</a>
+  </section>
+  <footer class="site-foot">
+    <div>
+      <span>OpenBulut, built on OpenStack</span>
+      <nav>
+        <a href="#platform">Platform</a>
+        <a href="#included">What's included</a>
+        <a href="/login">Sign in</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+{{template "foot"}}
